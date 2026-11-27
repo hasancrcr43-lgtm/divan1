@@ -52,7 +52,7 @@ const CFG={ws:(location.protocol==='http:'&&/^(localhost|127\.0\.0\.1)/.test(loc
 const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)];
 $('b1').textContent='Padişahın elini öpmek için sohbete yaz';
 $('b2').textContent='Kadınlar: '+CFG.codes[0]+' kadın   ·   Erkekler: '+CFG.codes[0]+' erkek';
-const RD=new THREE.WebGLRenderer({antialias:true});RD.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(RD.domElement);
+const RD=new THREE.WebGLRenderer({antialias:true});RD.setPixelRatio(1);document.body.prepend(RD.domElement);
 const SC=new THREE.Scene();SC.background=new THREE.Color(0x120a1a);SC.fog=new THREE.Fog(0x120a1a,16,36);
 const CM=new THREE.PerspectiveCamera(55,1,.1,60);
 function rs(){RD.setSize(innerWidth,innerHeight);CM.aspect=innerWidth/innerHeight;CM.fov=CM.aspect<1?75:52;CM.updateProjectionMatrix()}
@@ -380,6 +380,6 @@ function camu(dt){cam.t+=dt;if(cam.t>cam.dur)dirPick();
  else if(cam.mode==='sultan'){dp=new THREE.Vector3(.9+Math.sin(T*.3)*.3,1.75,-3.2);dlk=new THREE.Vector3(0,1.55,-6)}
  else{dp=new THREE.Vector3(Math.sin(T*.2)*5,3+Math.sin(T*.13),12.5);dlk=new THREE.Vector3(0,1.3,-3)}
  const k=1-Math.exp(-dt*1.8);cam.pos.lerp(dp,k);cam.look.lerp(dlk,k);CM.position.copy(cam.pos);CM.lookAt(cam.look)}
-let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;T+=dt;upd(dt);fxu(dt);camu(dt);RD.render(SC,CM);requestAnimationFrame(loop)}
+let last=0;function loop(ts){requestAnimationFrame(loop);if(ts-last<30)return;const dt=Math.min(.08,(ts-last)/1000||0);last=ts;T+=dt;upd(dt);fxu(dt);camu(dt);RD.render(SC,CM)}
 requestAnimationFrame(loop);
 </script></body></html>
