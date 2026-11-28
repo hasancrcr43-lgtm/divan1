@@ -49,14 +49,14 @@ canvas{display:block}
 <div id="p"><input id="n" value="Ahmet"><br>
 <button onclick="join($('n').value,'','','m')">Erkek katıl</button>
 <button onclick="join($('n').value,'','','f')">Kadın katıl</button><br>
-<button onclick="gift($('n').value,100)">+100 💎</button>
-<button onclick="gift($('n').value,1000)">+1000 💎</button>
+<button onclick="gift($('n').value,100)">+100</button>
+<button onclick="gift($('n').value,1000)">+1000</button>
 <button onclick="crowd()">20 kişi</button><br><button onclick="campStart(true)">⚔ Seferi başlat</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // ---- AYARLAR ----
 const CFG={ws:(location.protocol==='http:'&&/^(localhost|127\.0\.0\.1)/.test(location.hostname))?'ws://'+location.host+'/':'ws://localhost:3939/',codes:['!gel','!elöp','!el öp','!elop'],vizier:4,guard:2,goal:300,sultan:'FATİH SULTAN MEHMET'};
-// goal = hediye barı hedefi (💎). vizier = ilk 4 hediyeci, guard = sonraki 2 (muhafız)
+// goal = hediye barı hedefi (elmas). vizier = ilk 4 hediyeci, guard = sonraki 2 (muhafız)
 // Sohbette: !gel (rastgele) · !gel kadın · !gel erkek  (!elöp de aynı işi yapar)
 // -----------------
 const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -229,8 +229,8 @@ const SU=person({robe:'#7a0f1f',skin:'#e8bf98',hair:'#1a1210',beard:true,sit:tru
 const SU2=person({robe:'#7a0f1f',skin:'#e8bf98',hair:'#1a1210',beard:true,sit:false,trim:'#d4a017',accent:'#d4a017',fur:true});setHat(SU2,'sultan');SU2.g.position.set(0,.36,-6.1);SU2.g.visible=false;SC.add(SU2.g);
 let se=0,bar=0,bsig='',gq=[],gpT=0,gpOn=false;const camp={ph:'sit',t:0,sz:-6.1,sy:.36,D:1,F:[],peeled:0,lift:0};
 function gpUpd(dt){gpT-=dt;if(gpOn&&gpT<=0){$('gp').className='';gpOn=false}
- if(!gpOn&&gpT<=-.35&&gq.length){const g=gq.shift(),e=$('gp');e.textContent='';const a=document.createElement('span');a.textContent='🎁 ';const b=document.createElement('b');b.textContent=g.n;b.style.color='#f5c542';const c=document.createElement('span');c.textContent=' '+g.v+' 💎 gönderdi!';e.appendChild(a);e.appendChild(b);e.appendChild(c);e.className='on';gpOn=true;gpT=Math.max(1.3,2.6-gq.length*.3)}}
-function barUi(){const on=camp.ph==='sit',p=on?Math.min(100,bar/CFG.goal*100):100,t=on?'⚔ SEFER · '+Math.min(bar,CFG.goal)+' / '+CFG.goal+' 💎':'⚔ PADİŞAH SEFERDE!',k=p+'|'+t;if(k===bsig)return;bsig=k;$('gf').style.width=p+'%';$('gt').textContent=t}
+ if(!gpOn&&gpT<=-.35&&gq.length){const g=gq.shift(),e=$('gp');e.textContent='';const a=document.createElement('span');a.textContent='🎁 ';const b=document.createElement('b');b.textContent=g.n;b.style.color='#f5c542';const c=document.createElement('span');c.textContent=' hediye gönderdi! +'+g.v;e.appendChild(a);e.appendChild(b);e.appendChild(c);e.className='on';gpOn=true;gpT=Math.max(1.3,2.6-gq.length*.3)}}
+function barUi(){const on=camp.ph==='sit',p=on?Math.min(100,bar/CFG.goal*100):100,t=on?'⚔ SEFER · '+Math.min(bar,CFG.goal)+' / '+CFG.goal+' 🎁':'⚔ PADİŞAH SEFERDE!',k=p+'|'+t;if(k===bsig)return;bsig=k;$('gf').style.width=p+'%';$('gt').textContent=t}
 function spear(o,on){if(!o.p.spear){const sg=new THREE.Group();sg.position.set(o.female?.42:.38,0,.05);mm(sg,gC,'#6b4a2a',0,.95,0).scale.set(.018,1.9,.018);mm(sg,gS,'#c8ccd8',0,1.98,0).scale.set(.035,.1,.035);mm(sg,gC,'#d4a017',0,1.8,0).scale.set(.032,.05,.032);o.p.g.add(sg);o.p.spear=sg}o.p.spear.visible=on}
 function applyRole(o,r){o.role=r;const v=r==='v',g=r==='g';setRobe(o.p,v?'#1f3a6b':g?'#3d4652':o.base);o.p.viz.visible=v;setHat(o.p,v?(o.female?'hotoz':'vizier'):g?'guard':o.hat,v?'#1f3a6b':o.hcol);if(g||o.p.spear)spear(o,g)}
 // ---- kullanıcılar ----
@@ -259,7 +259,7 @@ const ui={sig:'',gsig:''};
 function giftUi(){const l=[...U.values()].filter(o=>o.gold>0).sort((a,b)=>b.gold-a.gold).slice(0,6),sig=l.map(o=>o.id+':'+o.gold).join('|');if(sig===ui.gsig)return;ui.gsig=sig;
  const box=$('g');box.textContent='';if(!l.length)return;
  l.forEach((o,i)=>{const r=document.createElement('div');r.className='qi'+(i<CFG.vizier?' top':i<CFG.vizier+CFG.guard?' grd':'');const n=document.createElement('span');n.className='qn';n.textContent=(i+1)+'.';r.appendChild(n);r.appendChild(avatar(o,'s'));
-  const m=document.createElement('span');m.className='qm';m.textContent=o.name;r.appendChild(m);const v=document.createElement('span');v.className='gv';v.textContent='💎 '+o.gold;r.appendChild(v);box.appendChild(r)})}
+  const m=document.createElement('span');m.className='qm';m.textContent=o.name;r.appendChild(m);const v=document.createElement('span');v.className='gv';v.textContent=o.gold;r.appendChild(v);box.appendChild(r)})}
 function avatar(o,cls){const d=document.createElement('div');d.className='av '+cls;d.style.background=o.female?'#a8396b':'#2f5d8a';d.textContent='👤';
  if(o.avUrl){const im=document.createElement('img');im.referrerPolicy='no-referrer';im.onerror=()=>{im.style.display='none'};im.src=o.avUrl;d.appendChild(im)}return d}
 function uiUpd(){giftUi();const q=[...line,...pend],sig=q.slice(0,8).map(o=>o.id).join('|')+'#'+q.length+'#'+(kneeler?kneeler.id:'');if(sig===ui.sig)return;ui.sig=sig;
