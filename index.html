@@ -41,7 +41,7 @@ canvas{display:block}
 #gp{position:fixed;left:50%;top:calc(var(--u)*118);transform:translateX(-50%) scale(.7);max-width:88vw;box-sizing:border-box;text-align:center;font:700 calc(var(--u)*4.6) Georgia,serif;line-height:1.15;color:#fff;padding:calc(var(--u)*1.6) calc(var(--u)*4);border-radius:calc(var(--u)*5);background:linear-gradient(#6a1226ee,#2a0a14ee);border:calc(var(--u)*.35) solid #d4a017;text-shadow:0 2px 6px #000;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;overflow-wrap:anywhere}
 #gp.on{opacity:1;transform:translateX(-50%) scale(1)}
 #win{position:fixed;left:50%;top:calc(var(--u)*62);transform:translateX(-50%) scale(.6);font:700 calc(var(--u)*7.5) Georgia,serif;color:#f5c542;text-shadow:0 3px 10px #000,0 0 24px #b8860b;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;white-space:nowrap}
-#cek{position:fixed;left:50%;top:calc(var(--u)*9.5);transform:translateX(-50%);text-align:center;padding:calc(var(--u)*1.4) calc(var(--u)*4);border-radius:calc(var(--u)*3);background:linear-gradient(#12315eee,#0a1a33ee);border:calc(var(--u)*.35) solid #d4a017;color:#fff;font:700 calc(var(--u)*3.4) Georgia,serif;opacity:0;transition:opacity .35s;pointer-events:none;line-height:1.25;white-space:nowrap}
+#cek{position:fixed;left:calc(var(--u)*17);bottom:calc(var(--u)*17);text-align:left;padding:calc(var(--u)*1.4) calc(var(--u)*4);border-radius:calc(var(--u)*3);background:linear-gradient(#12315eee,#0a1a33ee);border:calc(var(--u)*.35) solid #d4a017;color:#fff;font:700 calc(var(--u)*3) Georgia,serif;opacity:0;transition:opacity .35s;pointer-events:none;line-height:1.25;white-space:nowrap}
 #cek.on{opacity:1}#cek b{color:#f5c542}#cek span{display:block;font-size:calc(var(--u)*2.4);color:#cfe3ff;font-weight:400}#cek u{display:block;height:calc(var(--u)*1.2);margin-top:calc(var(--u)*.8);background:#0006;border-radius:9px;overflow:hidden;text-decoration:none}#cek u i{display:block;height:100%;background:linear-gradient(90deg,#d4a017,#f5c542);width:0}
 #win.on{opacity:1;transform:translateX(-50%) scale(1)}
 #dbg{position:fixed;left:8px;top:34vh;width:46vw;max-height:40vh;overflow:hidden;background:#000d;color:#9f9;font:11px/1.35 monospace;padding:6px 8px;border-radius:8px;white-space:pre-wrap;word-break:break-all;display:none;pointer-events:none}
@@ -392,7 +392,7 @@ function forestIn(){const c=camp,s=SU2.g;FW.visible=true;SH.visible=true;SH.posi
  s.visible=true;s.rotation.y=0;SU2.arms.forEach(a=>a.sP.rotation.x=0);SU2.tp.rotation.x=0;
  c.F.forEach(o=>{const g=o.p.g;g.visible=true;g.position.set(FX+o.fo.x,.45,o.fo.oz);o.ry=0;g.rotation.y=0;o.mv=0;o.p.arms.forEach(a=>a.sP.rotation.x=0)});
  cam.pos.set(FX+8.5,3.6,1.5);cam.look.set(FX,1.2,3.5);cekSig=''}
-function forestOut(){pullEnd();FW.visible=false;SH.visible=false;bgSet(0);cam.pos.set(2.6,2.4,9.5);cam.look.set(0,1.4,15);$('pl').textContent='';camp.psig='';$('q').style.visibility='';$('win').textContent=camp.win?'🏆 SEFERİ KAZANDI! 🏆':'⚓ Sefer tamamlanamadı';$('cek').className='';cekSig=''}
+function forestOut(){pullEnd();FW.visible=false;SH.visible=false;bgSet(0);cam.pos.set(2.6,2.4,9.5);cam.look.set(0,1.4,15);$('pl').textContent='';camp.psig='';$('b1').textContent='Padişahın elini öpmek için sohbete yaz';$('b2').textContent='Kadınlar: '+CFG.codes[0]+' kadın   ·   Erkekler: '+CFG.codes[0]+' erkek';$('q').style.visibility='';$('win').textContent=camp.win?'🏆 SEFERİ KAZANDI! 🏆':'⚓ Sefer tamamlanamadı';$('cek').className='';cekSig=''}
 const ropes=[];function ropeUpd(){const pl=camp.ph==='away'?camp.pl.filter(o=>o.st==='rope'):[],bz=3.9;
  while(ropes.length<pl.length){const m=new THREE.Mesh(gB,M('#c9a86a'));m.rotation.order='YXZ';SC.add(m);ropes.push(m)}
  ropes.forEach((m,i)=>{const o=pl[i];if(!o){m.visible=false;return}const g=o.p.g.position,dx=g.x-FX,dy=0,dz=g.z-.3-bz,L=Math.hypot(dx,dz);m.visible=true;m.position.set(FX+dx/2,.95,bz+dz/2);m.scale.set(.035,.035,L);m.rotation.y=Math.atan2(dx,dz)})}
@@ -401,7 +401,9 @@ function forestUpd(dt){const c=camp,have=c.pl.length,tv=c.arr?0:CFG.base+CFG.per
  if(!c.arr){c.dist+=c.v*dt;if(c.dist>=c.dest.d){c.dist=c.dest.d;c.arr=c.t;c.win=1;saveDest(c.di+1)}}
  TR.forEach(t=>t.g.position.z=((t.z0-c.sc)%100+100)%100-30);
  const e=$('cek'),left=c.arr?0:Math.max(0,Math.ceil(CFG.stay-c.t)),pc=Math.min(100,c.dist/c.dest.d*100),dn=CFG.dest.slice(0,c.di).slice(-3).map(x=>x.n).join(' › ');
- const hh='⚓ GEMİYİ ÇEK!<span>Sohbete <b>!çek</b> yaz · Çekenler: '+have+'</span><span>'+(c.arr?'🏁 '+c.dest.n+' ALINDI!':c.dest.n+' · '+Math.floor(c.dist)+' / '+c.dest.d+' m')+'</span><u><i style="width:'+pc.toFixed(0)+'%"></i></u><span>'+(c.arr?'Eve dönülüyor':'Kalan '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'))+(dn?' · Fethedilen: '+dn:'')+'</span>';
+ const hh='⚓ GEMİYİ ÇEK!<span>Sohbete <b>!çek</b> yaz</span><span>Çekenler: '+have+' · '+(c.arr?'Eve dönülüyor':'Kalan '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'))+'</span>';
+ const seg=Math.round(pc/10),b1='⚓ '+(c.arr?c.dest.n+' ALINDI! 🏁':c.dest.n+'  '+'▰'.repeat(seg)+'▱'.repeat(10-seg)+'  '+Math.floor(c.dist)+' / '+c.dest.d+' m');let b2='';for(let k=Math.max(0,c.di-1);k<=c.di+2;k++){b2+=(b2?'  ›  ':'')+CFG.dest[k%CFG.dest.length].n+(k<c.di||(k===c.di&&c.arr)?' ✓':k===c.di?' ●':' ○')}
+ if($('b1').textContent!==b1)$('b1').textContent=b1;if($('b2').textContent!==b2)$('b2').textContent=b2;
  if(hh!==cekSig){cekSig=hh;e.innerHTML=hh}e.className='on';
  const pb=$('pl'),ps=c.pl.slice(-9).map(o=>o.id).join('|')+'#'+have;$('q').style.visibility='hidden';
  if(ps!==c.psig){c.psig=ps;pb.textContent='';if(have){const t=document.createElement('div');t.className='qt';t.textContent='Çekenler ('+have+')';pb.appendChild(t);
