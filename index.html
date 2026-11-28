@@ -65,8 +65,7 @@ const CFG={ws:(location.protocol==='http:'&&/^(localhost|127\.0\.0\.1)/.test(loc
 // Sohbette: !gel (rastgele) · !gel kadın · !gel erkek  (!elöp de aynı işi yapar)
 // -----------------
 const $=i=>document.getElementById(i),pick=a=>a[Math.floor(Math.random()*a.length)];
-$('b1').textContent='Padişahın elini öpmek için sohbete yaz';
-$('b2').textContent='Kadınlar: '+CFG.codes[0]+' kadın   ·   Erkekler: '+CFG.codes[0]+' erkek';
+
 const RD=new THREE.WebGLRenderer({antialias:true});const QP=new URLSearchParams(location.search),Q=Math.min(2,Math.max(.4,parseFloat(QP.get('q'))||Math.min(devicePixelRatio||1,1.5))),FPS=Math.min(60,Math.max(15,parseFloat(QP.get('fps'))||30));RD.setPixelRatio(Q);document.body.prepend(RD.domElement);
 const SC=new THREE.Scene();SC.background=new THREE.Color(0x120a1a);SC.fog=new THREE.Fog(0x120a1a,16,36);
 const CM=new THREE.PerspectiveCamera(55,1,.1,60);
@@ -276,7 +275,8 @@ function giftUi(){const l=[...U.values()].filter(o=>o.gold>0).sort((a,b)=>b.gold
   const m=document.createElement('span');m.className='qm';m.textContent=o.name;r.appendChild(m);const v=document.createElement('span');v.className='gv';v.textContent=o.gold;r.appendChild(v);box.appendChild(r)})}
 function avatar(o,cls){const d=document.createElement('div');d.className='av '+cls;d.style.background=o.female?'#a8396b':'#2f5d8a';d.textContent='👤';
  if(o.avUrl){const im=document.createElement('img');im.referrerPolicy='no-referrer';im.onerror=()=>{im.style.display='none'};im.src=o.avUrl;d.appendChild(im)}return d}
-function uiUpd(){giftUi();const q=[...line,...pend],sig=q.slice(0,8).map(o=>o.id).join('|')+'#'+q.length+'#'+(kneeler?kneeler.id:'');if(sig===ui.sig)return;ui.sig=sig;
+function hintUi(){const aw=camp.ph==='away';$('bar').style.display=aw?'':'none';if(aw)return;const e=$('cek'),t='Padişahın elini öpmek için sohbete yaz<span>Kadınlar: <b>'+CFG.codes[0]+' kadın</b></span><span>Erkekler: <b>'+CFG.codes[0]+' erkek</b></span>';if(cekSig!==t){cekSig=t;e.innerHTML=t}e.className='on'}
+function uiUpd(){giftUi();hintUi();const q=[...line,...pend],sig=q.slice(0,8).map(o=>o.id).join('|')+'#'+q.length+'#'+(kneeler?kneeler.id:'');if(sig===ui.sig)return;ui.sig=sig;
  const box=$('q');box.textContent='';
  if(q.length){const t=document.createElement('div');t.className='qt';t.textContent='Sıra ('+q.length+')';box.appendChild(t);
   q.slice(0,8).forEach((o,i)=>{const r=document.createElement('div');r.className='qi';const n=document.createElement('span');n.className='qn';n.textContent=(i+1)+'.';r.appendChild(n);const m=document.createElement('span');m.className='qm';m.textContent=o.name;r.appendChild(m);box.appendChild(r)});
@@ -392,7 +392,7 @@ function forestIn(){const c=camp,s=SU2.g;FW.visible=true;SH.visible=true;SH.posi
  s.visible=true;s.rotation.y=0;SU2.arms.forEach(a=>a.sP.rotation.x=0);SU2.tp.rotation.x=0;
  c.F.forEach(o=>{const g=o.p.g;g.visible=true;g.position.set(FX+o.fo.x,.45,o.fo.oz);o.ry=0;g.rotation.y=0;o.mv=0;o.p.arms.forEach(a=>a.sP.rotation.x=0)});
  cam.pos.set(FX+8.5,3.6,1.5);cam.look.set(FX,1.2,3.5);cekSig=''}
-function forestOut(){pullEnd();FW.visible=false;SH.visible=false;bgSet(0);cam.pos.set(2.6,2.4,9.5);cam.look.set(0,1.4,15);$('pl').textContent='';camp.psig='';$('b1').textContent='Padişahın elini öpmek için sohbete yaz';$('b2').textContent='Kadınlar: '+CFG.codes[0]+' kadın   ·   Erkekler: '+CFG.codes[0]+' erkek';$('q').style.visibility='';$('win').textContent=camp.win?'🏆 SEFERİ KAZANDI! 🏆':'⚓ Sefer tamamlanamadı';$('cek').className='';cekSig=''}
+function forestOut(){pullEnd();FW.visible=false;SH.visible=false;bgSet(0);cam.pos.set(2.6,2.4,9.5);cam.look.set(0,1.4,15);$('pl').textContent='';camp.psig='';$('b1').textContent='';$('b2').textContent='';$('q').style.visibility='';$('win').textContent=camp.win?'🏆 SEFERİ KAZANDI! 🏆':'⚓ Sefer tamamlanamadı';$('cek').className='';cekSig=''}
 const ropes=[];function ropeUpd(){const pl=camp.ph==='away'?camp.pl.filter(o=>o.st==='rope'):[],bz=3.9;
  while(ropes.length<pl.length){const m=new THREE.Mesh(gB,M('#c9a86a'));m.rotation.order='YXZ';SC.add(m);ropes.push(m)}
  ropes.forEach((m,i)=>{const o=pl[i];if(!o){m.visible=false;return}const g=o.p.g.position,dx=g.x-FX,dy=0,dz=g.z-.3-bz,L=Math.hypot(dx,dz);m.visible=true;m.position.set(FX+dx/2,.95,bz+dz/2);m.scale.set(.035,.035,L);m.rotation.y=Math.atan2(dx,dz)})}
@@ -421,7 +421,7 @@ function campUpd(dt){const c=camp,s=SU2.g,A=SU2.arms;if(c.ph==='sit'){if(bar>=CF
  else if(c.ph==='seat'){s.rotation.y=turn(s.rotation.y,0,dt*5);A[0].sP.rotation.x*=.8;A[1].sP.rotation.x*=.8;if(c.t>.4){const k=Math.min(1,(c.t-.4)/.8),e=k*k*(3-2*k);c.lift=-.3*e;SU2.tp.rotation.x=.3*e}
   if(c.t>1.3){c.lift=0;SU2.tp.rotation.x=0;winT=3;s.visible=false;SU.g.visible=true;c.ph='sit';c.F=[];cam.t=cam.dur;ui.sig=''}}
  c.sy+=(terr(0,c.sz)||0)*0+((terr(0,c.sz)-c.sy)*Math.min(1,dt*10));ropeUpd();
- const mv=(c.ph==='out'||c.ph==='back')?Math.abs(Math.sin(T*6))*.04:0;if(c.ph==='away')s.position.set(FX,.45,0);else s.position.set(0,c.sy+mv+c.lift,c.sz);if(c.ph!=='away'&&$('cek').className){$('cek').className='';cekSig=''}}
+ const mv=(c.ph==='out'||c.ph==='back')?Math.abs(Math.sin(T*6))*.04:0;if(c.ph==='away')s.position.set(FX,.45,0);else s.position.set(0,c.sy+mv+c.lift,c.sz);}
 // ---- kamera yönetmeni ----
 function dirPick(){if(camp.ph==='out'||camp.ph==='back'||camp.ph==='away'){cam.t=0;return}
  const ready=[...U.values()].filter(o=>o.st==='idle'&&o.p.g.visible),r=Math.random();cam.t=0;cam.side=Math.random()<.5?-1:1;
